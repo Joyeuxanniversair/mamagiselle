@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyeux Anniversaire Maman Gisèle 🎉✨</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #000;
+        font-family: "Poppins", sans-serif;
+        overflow-x: hidden;
+        color: #fff;
+        text-align: center;
+        position: relative;
+    }
+
+    .gold {
+        background: linear-gradient(90deg, #d4af37, #f5d88a, #d4af37);
+        -webkit-background-clip: text;
+        color: transparent;
+        font-weight: 800;
+    }
+
+    h1 {
+        font-size: 38px;
+        margin-top: 60px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    p {
+        font-size: 20px;
+        width: 90%;
+        max-width: 600px;
+        margin: 20px auto;
+        line-height: 1.7;
+        opacity: 0.9;
+    }
+
+    .card {
+        margin-top: 20px;
+        padding: 35px;
+        background: rgba(255, 215, 130, 0.07);
+        border: 1px solid rgba(255, 215, 130, 0.35);
+        border-radius: 15px;
+        width: 90%;
+        max-width: 600px;
+        backdrop-filter: blur(7px);
+        margin-left: auto;
+        margin-right: auto;
+        box-shadow: 0 0 25px rgba(212,175,55,0.25);
+    }
+
+    .btn {
+        background: linear-gradient(90deg, #d4af37, #f5d88a);
+        padding: 15px 35px;
+        border-radius: 50px;
+        color: #000;
+        font-weight: bold;
+        font-size: 20px;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 25px;
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+    }
+
+    /* Confettis de base */
+    .confetti {
+        position: fixed;
+        width: 8px;
+        height: 8px;
+        top: -10px;
+        background-color: gold;
+        opacity: 0.85;
+        animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(120vh) rotate(360deg); }
+    }
+
+    /* Effet halo doré */
+    #halo {
+        position: fixed;
+        top: 45%;
+        left: 50%;
+        width: 200px;
+        height: 200px;
+        transform: translate(-50%, -50%) scale(0);
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,215,100,0.6), rgba(212,175,55,0.1), transparent);
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.7s ease-out;
+    }
+
+    /* Confettis spéciaux */
+    .burst {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        background: radial-gradient(circle, #fff9c4, #d4af37);
+        border-radius: 50%;
+        animation: burstEffect 2s ease-out forwards;
+    }
+
+    @keyframes burstEffect {
+        0% { transform: scale(1); opacity: 1; }
+        100% { transform: translate(calc(-50px + 100px*random()), calc(-50px + 100px*random())) scale(0.2); opacity: 0; }
+    }
+</style>
+
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://www.fesliyanstudios.com/play-mp3/387" type="audio/mpeg">
+</audio>
+
+<h1 class="gold">Joyeux Anniversaire</h1>
+<h1 class="gold">Maman Gisèle 🎉✨</h1>
+
+<div class="card">
+    <p>
+        En ce jour spécial, je te souhaite une vie remplie de joie, de santé,  
+        de bénédictions et de succès. Que Dieu t’accorde encore de très longues  
+        années de paix, d’amour et de bonheur.  
+        Tu es une femme exceptionnelle, et aujourd’hui, on te célèbre. ❤️
+    </p>
+
+    <a class="btn" href="#" onclick="bigSurprise()">Ouvrir mon cadeau 🎁</a>
+</div>
+
+<!-- Halo doré -->
+<div id="halo"></div>
+
+<script>
+// Confettis de base dès l’ouverture
+for(let i = 0; i < 60; i++) {
+    let conf = document.createElement("div");
+    conf.classList.add("confetti");
+    conf.style.left = Math.random() * 100 + "vw";
+    conf.style.animationDelay = Math.random() * 5 + "s";
+    conf.style.backgroundColor = (Math.random() > 0.5) ? "gold" : "#f5d88a";
+    document.body.appendChild(conf);
+}
+
+function bigSurprise() {
+    // Halo doré puissant
+    let halo = document.getElementById("halo");
+    halo.style.opacity = 1;
+    halo.style.transform = "translate(-50%, -50%) scale(1.8)";
+    setTimeout(() => {
+        halo.style.transform = "translate(-50%, -50%) scale(0)";
+        halo.style.opacity = 0;
+    }, 1200);
+
+    // Explosion d’étoiles fine et pro
+    for (let i = 0; i < 80; i++) {
+        let b = document.createElement("div");
+        b.classList.add("burst");
+        b.style.left = (50 + Math.random()*20 - 10) + "vw";
+        b.style.top = (50 + Math.random()*20 - 10) + "vh";
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 2000);
+    }
+
+    // Pluie dense de confettis dorés
+    for(let i = 0; i < 120; i++){
+        let star = document.createElement("div");
+        star.classList.add("confetti");
+        star.style.animationDuration = (3 + Math.random()*2) + "s";
+        star.style.left = Math.random()*100 + "vw";
+        document.body.appendChild(star);
+        setTimeout(()=>star.remove(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>
